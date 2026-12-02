@@ -10,6 +10,8 @@
 
 #include "FilterClasses.h"
 
+namespace TidalChorus{
+
 LowPassFilter::LowPassFilter(){
     x1 = 0.;
     x2 = 0.;
@@ -170,15 +172,15 @@ void HighPassFilter::calculate_coefficients()
     float omega = 2.0f * M_PI * frequency / sample_rate;
     float alpha = sinf(omega) / (2.0f * q);
     float cosw = cosf(omega);
-
+    
     b0_target = (1.0f + cosw) / 2.0f;
     b1_target = -(1.0f + cosw);
     b2_target = (1.0f + cosw) / 2.0f;
-
+    
     float a0 = 1.0f + alpha;
     a1_target = -2.0f * cosw;
     a2_target = 1.0f - alpha;
-
+    
     // Normalize coefficients
     b0_target /= a0;
     b1_target /= a0;
@@ -194,12 +196,12 @@ float HighPassFilter::process_sample(float s){
     a1_current += interp * (a1_target - a1_current);
     a2_current += interp * (a2_target - a2_current);
     float out = b0_current * s + b1_current * x1 + b2_current * x2
-                       - a1_current * y1 - a2_current * y2;
-        // Shift states
-        x2 = x1;
-        x1 = s;
-        y2 = y1;
-        y1 = out;
+    - a1_current * y1 - a2_current * y2;
+    // Shift states
+    x2 = x1;
+    x1 = s;
+    y2 = y1;
+    y1 = out;
     return out;
 }
 
@@ -244,4 +246,6 @@ float HighPassFilter::get_q(){
 }
 float HighPassFilter::get_sample_rate(){
     return sample_rate;
+}
+
 }

@@ -10,6 +10,8 @@
 
 #include "SineGenerator.h"
 
+namespace TidalChorus{
+
 // constructor and destructor
 SineGenerator::SineGenerator() {
     // default constructor
@@ -61,7 +63,7 @@ void SineGenerator::setPhase(float p) {
 float SineGenerator::getNextSample() {
     current_sample_value = amplitude * std::sin(current_angle);
     current_angle += 2.0 * pi * frequency / sampleRate;
-    // since we don't have infinite precision in pi, we need to keep 
+    // since we don't have infinite precision in pi, we need to keep
     // the angle value within one turn of the unit circle
     while (current_angle > 2. * pi) {
         current_angle -= 2. * pi;
@@ -95,4 +97,6 @@ void SineGenerator::prepare(float sr, float freq, float amp, float phs) {
     amplitude = amp;
     phase = phs;
     current_angle = phase;
+}
+
 }

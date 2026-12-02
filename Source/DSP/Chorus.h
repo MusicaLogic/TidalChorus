@@ -14,10 +14,12 @@
 #include "DelayClasses.h"
 #include "SineGenerator.h"
 
+namespace TidalChorus{
+
 using namespace std;
 
 class Chorus{
-public:
+    public:
     Chorus();
     Chorus(float sr);
     Chorus(float sr, float d, float s);
@@ -37,7 +39,7 @@ public:
     
     float getSpeed();
     
-private:
+    private:
     float sample_rate;
     float depth;
     float speed;
@@ -51,7 +53,9 @@ private:
     
     float center_delay_time;
     
-//    MonoDelay *delay;
+    //    MonoDelay *delay;
     MonoHLPFDelay *delay;
     SineGenerator *sine;
 };
+
+}

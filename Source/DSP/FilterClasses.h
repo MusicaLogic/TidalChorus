@@ -12,9 +12,11 @@
 #include <cmath>
 #include <iostream>
 
+namespace TidalChorus{
+
 class LowPassFilter
 {
-public:
+    public:
     LowPassFilter();
     LowPassFilter(float sample_rate, float f, float q_in);
     ~LowPassFilter();
@@ -29,7 +31,7 @@ public:
     float get_frequency();
     float get_q();
     float get_sample_rate();
-private:
+    private:
     float frequency = 500;
     float q = 1;
     float sample_rate;
@@ -37,11 +39,11 @@ private:
     // filter states
     float x1, x2, y1, y2;
     // filter coefficients
-//    float b0, b1, b2, a1, a2;
+    //    float b0, b1, b2, a1, a2;
     
     float b0_target, b1_target, b2_target;
     float a1_target, a2_target;
-
+    
     float b0_current, b1_current, b2_current;
     float a1_current, a2_current;
     
@@ -52,7 +54,7 @@ private:
 
 class HighPassFilter
 {
-public:
+    public:
     HighPassFilter();
     HighPassFilter(float sample_rate, float f, float q_in);
     ~HighPassFilter();
@@ -67,7 +69,7 @@ public:
     float get_frequency();
     float get_q();
     float get_sample_rate();
-private:
+    private:
     float frequency = 500;
     float q = 1;
     float sample_rate;
@@ -75,11 +77,11 @@ private:
     // filter states
     float x1, x2, y1, y2;
     // filter coefficients
-//    float b0, b1, b2, a1, a2;
+    //    float b0, b1, b2, a1, a2;
     
     float b0_target, b1_target, b2_target;
     float a1_target, a2_target;
-
+    
     float b0_current, b1_current, b2_current;
     float a1_current, a2_current;
     
@@ -87,3 +89,5 @@ private:
     
     void calculate_coefficients();
 };
+
+}

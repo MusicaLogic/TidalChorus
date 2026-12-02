@@ -11,6 +11,8 @@
 #pragma once
 #include <juce_gui_basics/juce_gui_basics.h>
 
+namespace TidalChorus{
+
 struct CircleToggleLookAndFeel : juce::LookAndFeel_V4
 {
     enum ColourIds
@@ -52,3 +54,5 @@ struct CircleToggleLookAndFeel : juce::LookAndFeel_V4
         }
     }
 };
+
+}

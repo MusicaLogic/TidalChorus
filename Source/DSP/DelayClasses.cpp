@@ -10,6 +10,8 @@
 
 #include "DelayClasses.h"
 
+namespace TidalChorus{
+
 # pragma mark - MonoDelay
 MonoDelay::MonoDelay()
 {
@@ -217,8 +219,8 @@ MonoHLPFDelay::MonoHLPFDelay()
     for(int i=0; i<max_delay_samples; i++){
         circular_buffer[i] = 0.;
     }
-//    lpf = std::make_unique<LowPassFilter>();
-//    hpf = std::make_unique<HighPassFilter>();
+    //    lpf = std::make_unique<LowPassFilter>();
+    //    hpf = std::make_unique<HighPassFilter>();
     lpf.prepare(sample_rate, low_frequency, low_q);
     hpf.prepare(sample_rate, high_frequency, high_q);
 }
@@ -229,8 +231,8 @@ MonoHLPFDelay::MonoHLPFDelay(float sr)
     for(int i=0; i<max_delay_samples; i++){
         circular_buffer[i] = 0.;
     }
-//    lpf = std::make_unique<LowPassFilter>();
-//    hpf = std::make_unique<HighPassFilter>();
+    //    lpf = std::make_unique<LowPassFilter>();
+    //    hpf = std::make_unique<HighPassFilter>();
     lpf.prepare(sample_rate, low_frequency, low_q);
     hpf.prepare(sample_rate, high_frequency, high_q);
 }
@@ -261,38 +263,38 @@ float MonoHLPFDelay::process_sample(float s)
 {
     // Calculate fractional read position.
     float read_position =
-        static_cast<float>(write_pointer) - delay_samples_current;
-
+    static_cast<float>(write_pointer) - delay_samples_current;
+    
     // Wrap around circular buffer.
     while (read_position < 0.0f)
         read_position += max_delay_samples;
-
+    
     while (read_position >= max_delay_samples)
         read_position -= max_delay_samples;
-
+    
     // Two adjacent samples.
     int index1 = static_cast<int>(read_position);
     int index2 = (index1 + 1) % max_delay_samples;
-
+    
     // Fractional position.
     float fraction = read_position - static_cast<float>(index1);
-
+    
     // Linear interpolation.
     float delayed =
-        circular_buffer[index1] +
-        fraction * (circular_buffer[index2] -
-                    circular_buffer[index1]);
-
+    circular_buffer[index1] +
+    fraction * (circular_buffer[index2] -
+                circular_buffer[index1]);
+    
     // Feedback and filtering.
     float input = s + feedback * delayed;
-
+    
     circular_buffer[write_pointer] =
-        hpf.process_sample(lpf.process_sample(input));
-
+    hpf.process_sample(lpf.process_sample(input));
+    
     // Advance write pointer.
     write_pointer++;
     write_pointer %= max_delay_samples;
-
+    
     return dry * s + wet * delayed;
 }
 
@@ -336,4 +338,6 @@ void MonoHLPFDelay::setHPFq(float q_in){
 }
 void MonoHLPFDelay::set_dtime_change_speed(float s){
     dtime_change_speed = s;
+}
+
 }

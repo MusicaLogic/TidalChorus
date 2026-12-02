@@ -10,6 +10,8 @@
 
 #include "Chorus.h"
 
+namespace TidalChorus{
+
 Chorus::Chorus(){
     sample_rate = 44100;
     depth = 0.003;
@@ -25,8 +27,8 @@ Chorus::Chorus(){
     delay->setDelayTime( center_delay_time );
     delay->setFeedback(0.);
     delay->setWetDry(1., 0.);
-    delay->setHPFfrequency(150.f);
-    delay->setLPFfrequency(1500.f);
+    delay->setHPFfrequency(50.f);
+    delay->setLPFfrequency(15000.f);
     sine = new SineGenerator( sample_rate, speed, depth );
 }
 Chorus::Chorus(float sr){
@@ -44,8 +46,8 @@ Chorus::Chorus(float sr){
     delay->setDelayTime( center_delay_time );
     delay->setFeedback(0.);
     delay->setWetDry(1., 0.);
-    delay->setHPFfrequency(150.f);
-    delay->setLPFfrequency(1500.f);
+    delay->setHPFfrequency(50.f);
+    delay->setLPFfrequency(15000.f);
     sine = new SineGenerator( sample_rate, speed, depth );
 }
 Chorus::Chorus(float sr, float d, float s){
@@ -63,8 +65,8 @@ Chorus::Chorus(float sr, float d, float s){
     delay->setDelayTime( center_delay_time );
     delay->setFeedback(0.);
     delay->setWetDry(1., 0.);
-    delay->setHPFfrequency(150.f);
-    delay->setLPFfrequency(1500.f);
+    delay->setHPFfrequency(50.f);
+    delay->setLPFfrequency(15000.f);
     sine = new SineGenerator( sample_rate, speed, depth );
 }
 Chorus::Chorus(float sr, float d, float s, float p){
@@ -82,8 +84,8 @@ Chorus::Chorus(float sr, float d, float s, float p){
     delay->setDelayTime( center_delay_time );
     delay->setFeedback(0.);
     delay->setWetDry(1., 0.);
-    delay->setHPFfrequency(150.f);
-    delay->setLPFfrequency(1500.f);
+    delay->setHPFfrequency(50.f);
+    delay->setLPFfrequency(15000.f);
     sine = new SineGenerator( sample_rate, speed, depth, phase );
 }
 Chorus::~Chorus(){
@@ -94,7 +96,7 @@ void Chorus::setSampleRate(int sr){
     sample_rate = sr;
     delay->setSampleRate(sr);
     sine->setSampleRate(sr);
-//    speed_delta = 2./sample_rate;
+    //    speed_delta = 2./sample_rate;
 }
 //void Chorus::setDepth(float d){
 //    depth = depth_multiplier*d;
@@ -136,20 +138,22 @@ float Chorus::process_sample(float s)
 {
     // Smooth depth changes.
     depth += depth_smoothing * (depth_target - depth);
-
+    
     // Update LFO amplitude.
     sine->setAmplitude(depth);
-
+    
     // Calculate modulated delay.
     float sine_sample = sine->getNextSample();
-
+    
     center_delay_time = 2.0f * depth + 0.001f;
-
+    
     delay->setDelayTime(center_delay_time + sine_sample);
-
+    
     return (0.5f + 0.5f * (1.0f - float(onoff))) * s
-         + 0.5f * float(onoff) * (1.0f - depth)
-           * delay->process_sample(s);
+    + 0.5f * float(onoff) * delay->process_sample(s);
+//    return (0.5f + 0.5f * (1.0f - float(onoff))) * s
+//    + 0.5f * float(onoff) * (1.0f - depth)
+//    * delay->process_sample(s);
 }
 
 void Chorus::prepare(float sr){
@@ -199,4 +203,6 @@ void Chorus::prepare(float sr, float d, float s, float p, bool on){
     delay->setFeedback(0.);
     delay->setWetDry(1., 0.);
     sine->prepare( sample_rate, speed, depth, phase );
+}
+
 }

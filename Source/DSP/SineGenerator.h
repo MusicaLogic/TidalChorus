@@ -12,6 +12,8 @@
 #include <iostream>
 #include <cmath>
 
+namespace TidalChorus{
+
 using namespace std;
 
 class SineGenerator {
@@ -22,7 +24,7 @@ public:
     SineGenerator(float sr, float freq, float amp);
     SineGenerator(float sr, float freq, float amp, float phs);
     ~SineGenerator();
-
+    
     void setFrequency(float f);
     void setAmplitude(float a);
     void setPhase(float p);
@@ -36,9 +38,11 @@ private:
     float frequency;
     float amplitude;
     float phase;
-
+    
     float current_angle;
     float current_sample_value;
-
+    
     float pi = 3.14159265358979323846;
 };
+
+}

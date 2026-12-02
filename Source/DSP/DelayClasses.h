@@ -12,9 +12,11 @@
 # include "FilterClasses.h"
 #include <iostream>
 
+namespace TidalChorus{
+
 class MonoDelay
 {
-public:
+    public:
     MonoDelay();
     MonoDelay(float sr);
     MonoDelay(const MonoDelay &d);
@@ -42,7 +44,7 @@ public:
     float get_dtime_change_speed() const;
     
     MonoDelay& operator=(const MonoDelay* d);
-private:
+    private:
     int max_delay_samples = 5*44100;
     float circular_buffer[5*44100];
     int read_pointer = 0;
@@ -61,7 +63,7 @@ private:
 // TODO: check if this could be done with inheritence from MonoDelay
 class MonoLPFDelay
 {
-public:
+    public:
     MonoLPFDelay();
     MonoLPFDelay(float sr);
     ~MonoLPFDelay();
@@ -75,7 +77,7 @@ public:
     void setLPFq(float q_in);
     // process audio
     float process_sample(float s);
-private:
+    private:
     int max_delay_samples = 5*44100;
     float circular_buffer[5*44100];
     int read_pointer = 0;
@@ -96,7 +98,7 @@ private:
 
 class MonoHLPFDelay
 {
-public:
+    public:
     MonoHLPFDelay();
     MonoHLPFDelay(float sr);
     ~MonoHLPFDelay();
@@ -112,7 +114,7 @@ public:
     void setHPFq(float q_in);
     // process audio
     float process_sample(float s);
-private:
+    private:
     int max_delay_samples = 5*44100;
     float circular_buffer[5*44100];
     int read_pointer = 0;
@@ -133,3 +135,5 @@ private:
     float high_frequency = 500.;
     float high_q = 1.;
 };
+
+}
